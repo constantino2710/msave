@@ -1,0 +1,29 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+}
+
+base {
+    archivesName = 'msave-fabric-26.1'
+}
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.1.2'
+    // Sem linha 'mappings': o Loom 1.16 usa os mappings oficiais da Mojang por padrao no 26.1.
+    implementation 'net.fabricmc:fabric-loader:0.19.2'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.149.1+26.1.2'
+
+    // Toda a logica de sync vive no modulo core (sem dependencia do Minecraft).
+    implementation project(':core')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}

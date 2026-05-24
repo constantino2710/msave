@@ -1,0 +1,57 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+dependencies {
+    implementation 'com.google.api-client:google-api-client:2.0.0'
+    implementation 'com.google.oauth-client:google-oauth-client-jetty:1.34.1'
+    implementation 'com.google.apis:google-api-services-drive:v3-rev20220815-2.0.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+application {
+    mainClass = 'com.msave.core.cli.Main'
+}
+
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+}
+
+tasks.register('verifySync', JavaExec) {
+    group = 'verification'
+    description = 'Roda o SyncService end-to-end contra o Google Drive real (requer login OAuth).'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.msave.core.cli.VerifySync'
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+}
+
+tasks.register('listCloud', JavaExec) {
+    group = 'verification'
+    description = 'Lista (somente leitura) os arquivos do msave na AppFolder oculta do Drive.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.msave.core.cli.ListCloud'
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+}
+
+testing {
+    suites {
+        test {
+            useJUnitJupiter('5.11.4')
+            targets {
+                all {
+                    testTask.configure {
+                        jvmArgs '-Dfile.encoding=UTF-8', '-Dsun.jnu.encoding=UTF-8'
+                        systemProperty 'file.encoding', 'UTF-8'
+                    }
+                }
+            }
+        }
+    }
+}

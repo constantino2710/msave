@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:fabricmc.net)",
+      "WebFetch(domain:meta.fabricmc.net)",
+      "WebFetch(domain:api.modrinth.com)",
+      "WebFetch(domain:maven.fabricmc.net)",
+      "Bash(java --version)",
+      "Bash(gradle --version)",
+      "Bash(where java *)",
+      "Bash(where gradle *)",
+      "Bash(mkdir -p /c/dev/msave)",
+      "Bash(cp -r \"/c/Users/joaoc/OneDrive/Área de Trabalho/Confidencial/Códigos/projetos/msave/.\" \"/c/dev/msave/\")",
+      "Bash(rm -rf \"/c/dev/msave/build\" \"/c/dev/msave/.gradle\" \"/c/dev/msave/core/build\" \"/c/dev/msave/core/.gradle\")",
+      "PowerShell(.\\\\gradlew.bat :core:test --console=plain)",
+      "PowerShell(.\\\\gradlew.bat clean :core:test --console=plain --rerun-tasks)",
+      "PowerShell(.\\\\gradlew.bat :core:compileJava :core:tasks --group=verification --console=plain)",
+      "WebSearch",
+      "WebFetch(domain:plugins.gradle.org)",
+      "WebFetch(domain:docs.fabricmc.net)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "PowerShell(.\\\\gradlew.bat :core:test :fabric-26.1:build --console=plain)",
+      "PowerShell(.\\\\gradlew.bat :fabric-26.1:genSources --console=plain)",
+      "PowerShell(.\\\\gradlew.bat :fabric-26.1:compileJava --console=plain)",
+      "PowerShell(.\\\\gradlew.bat :core:compileJava :fabric-26.1:compileJava --console=plain)",
+      "PowerShell(.\\\\gradlew.bat :core:listCloud --console=plain -q)"
+    ]
+  }
+}

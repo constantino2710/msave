@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "msave",
+  "version": "0.1.0",
+  "name": "msave",
+  "description": "Sincroniza saves de mundos do Minecraft via Google Drive (Cloud Save).",
+  "authors": [
+    "joaoc"
+  ],
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.msave.fabric.client.MsaveClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
